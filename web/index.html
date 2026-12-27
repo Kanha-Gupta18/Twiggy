@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twiggy Genie</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">T</span> Twiggy <b>Genie</b></div>
+    <div class="profile-chip" id="profileChip" hidden></div>
+    <div class="top-actions">
+      <button class="ghost" id="newChatBtn" hidden>New chat</button>
+      <button class="ghost" id="logoutBtn" hidden>Log out</button>
+    </div>
+  </header>
+
+  <!-- ============ Auth ============ -->
+  <section id="authView" class="auth" hidden>
+    <div class="auth-card">
+      <h1>Order food by just asking.</h1>
+      <p class="muted">Genie respects your diet and allergies, and always asks before it places an order.</p>
+      <div class="tabs">
+        <button data-tab="demo" class="tab active">Quick demo</button>
+        <button data-tab="login" class="tab">Log in</button>
+        <button data-tab="signup" class="tab">Sign up</button>
+      </div>
+
+      <form id="demoForm" class="tab-panel" data-panel="demo">
+        <p class="muted small">Creates a throwaway user through <code>POST /api/eval/token</code>.</p>
+        <div class="grid2">
+          <label>City<select name="city"></select></label>
+          <label>Diet<select name="diet"></select></label>
+        </div>
+        <label>Budget (₹)<input name="budget" type="number" min="0" value="500" /></label>
+        <fieldset class="allergens"><legend>Allergens</legend></fieldset>
+        <button class="primary" type="submit">Start ordering</button>
+      </form>
+
+      <form id="loginForm" class="tab-panel" data-panel="login" hidden>
+        <label>Email<input name="email" type="email" required /></label>
+        <label>Password<input name="password" type="password" required minlength="6" /></label>
+        <button class="primary" type="submit">Log in</button>
+      </form>
+
+      <form id="signupForm" class="tab-panel" data-panel="signup" hidden>
+        <div class="grid2">
+          <label>Name<input name="name" /></label>
+          <label>Email<input name="email" type="email" required /></label>
+        </div>
+        <label>Password<input name="password" type="password" required minlength="6" /></label>
+        <div class="grid2">
+          <label>City<select name="city"></select></label>
+          <label>Diet<select name="diet"></select></label>
+        </div>
+        <label>Address<input name="address" placeholder="Flat, street, area" /></label>
+        <label>Default budget (₹)<input name="default_budget" type="number" min="0" /></label>
+        <fieldset class="allergens"><legend>Allergens</legend></fieldset>
+        <button class="primary" type="submit">Create account</button>
+      </form>
+      <p class="error" id="authError"></p>
+    </div>
+  </section>
+
+  <!-- ============ App ============ -->
+  <main id="appView" class="app" hidden>
+    <section class="chat">
+      <div id="messages" class="messages"></div>
+      <div class="suggestions" id="suggestions">
+        <button>Something spicy under 300 in 30 minutes</button>
+        <button>Chicken biryani for two</button>
+        <button>A dessert under 150</button>
+        <button>Kuch halka sa lunch chahiye</button>
+      </div>
+      <form id="composer" class="composer">
+        <button type="button" id="micBtn" class="icon" title="Speak (voice input)">🎤</button>
+        <input id="input" autocomplete="off" placeholder="Ask Genie… e.g. “paneer something, not too spicy”" />
+        <label class="tts" title="Read replies aloud"><input type="checkbox" id="ttsToggle" /> 🔊</label>
+        <button class="primary" id="sendBtn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="cartCard">
+        <h3>Your cart</h3>
+        <div id="cartBody" class="muted">Empty</div>
+      </div>
+      <div class="card" id="previewCard" hidden>
+        <h3>Order preview</h3>
+        <div id="previewBody"></div>
+        <div class="row">
+          <button class="primary" id="confirmBtn">Yes, place it</button>
+          <button class="ghost" id="declineBtn">Not yet</button>
+        </div>
+        <p class="muted small">Buttons just send your reply to Genie. The server still requires a valid confirmation id.</p>
+      </div>
+      <div class="card" id="orderCard" hidden>
+        <h3>Live tracking</h3>
+        <div id="orderBody"></div>
+      </div>
+      <div class="card">
+        <h3>Session</h3>
+        <div id="statsBody" class="muted small">No turns yet.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
